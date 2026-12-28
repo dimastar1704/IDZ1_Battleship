@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ІДЗ №1 — Морський бій (з ПК)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top-bar">
+      <h1>Морський бій (проти ПК)</h1>
+      <p class="subtitle">Індивідуальне домашнє завдання №1 &bull; Флот: 1&times;4, 2&times;3, 3&times;2, 4&times;1</p>
+    </header>
+
+    <section class="controls">
+      <button type="button" id="btn-auto" class="btn btn-secondary">Авторозстановка</button>
+      <button type="button" id="btn-rotate" class="btn btn-secondary">Орієнтація: Горизонтально</button>
+      <button type="button" id="btn-start" class="btn btn-primary" disabled>Почати бій</button>
+      <button type="button" id="btn-reset" class="btn btn-danger">Нова гра</button>
+    </section>
+
+    <div id="status-bar" class="status-bar">
+      Розставте кораблі на своєму полі вручну або натисніть «Авторозстановка».
+    </div>
+
+    <section class="boards-wrap">
+      <div class="board-card">
+        <div class="board-head">
+          <h2>Ваше поле</h2>
+          <span class="fleet-count">Кораблів: <strong id="player-left">0</strong> / 10</span>
+        </div>
+        <div id="player-board" class="grid"></div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-head">
+          <h2>Поле комп'ютера</h2>
+          <span class="fleet-count">Кораблів: <strong id="bot-left">10</strong> / 10</span>
+        </div>
+        <div id="bot-board" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="legend">
+      <span><i class="dot dot-ship"></i> Корабель</span>
+      <span><i class="dot dot-hit"></i> Влучання</span>
+      <span><i class="dot dot-sunk"></i> Потоплено</span>
+      <span><i class="dot dot-miss"></i> Промах</span>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

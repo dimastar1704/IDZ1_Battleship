@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 36px 14px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.app {
+  max-width: 920px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+
+.top-bar {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.top-bar h1 {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.btn {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #cbd5e1;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+.status-bar {
+  padding: 11px 14px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-weight: 600;
+  text-align: center;
+  font-size: 14px;
+}
+
+.status-bar.win {
+  background-color: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.status-bar.lose {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.boards-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.board-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.board-head h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #0f172a;
+}
+
+.fleet-count {
+  font-size: 13px;
+  color: #475569;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 24px repeat(10, 1fr);
+  gap: 2px;
+  user-select: none;
+}
+
+.coord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  height: 30px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  min-height: 28px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cell.ship {
+  background-color: #3b82f6;
+  border-color: #1d4ed8;
+}
+
+.cell.preview-ok {
+  background-color: #86efac;
+  border-color: #16a34a;
+}
+
+.cell.preview-bad {
+  background-color: #fca5a5;
+  border-color: #dc2626;
+}
+
+.cell.miss {
+  background-color: #e2e8f0;
+  color: #64748b;
+  cursor: default;
+}
+
+.cell.miss::after {
+  content: "•";
+  font-size: 18px;
+}
+
+.cell.hit {
+  background-color: #f97316;
+  border-color: #c2410c;
+  color: #ffffff;
+  cursor: default;
+}
+
+.cell.hit::after {
+  content: "×";
+}
+
+.cell.sunk {
+  background-color: #b91c1c;
+  border-color: #7f1d1d;
+  color: #ffffff;
+  cursor: default;
+}
+
+.cell.sunk::after {
+  content: "×";
+}
+
+.cell.revealed {
+  background-color: #93c5fd;
+  border-color: #3b82f6;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.dot {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.dot-ship {
+  background-color: #3b82f6;
+}
+
+.dot-hit {
+  background-color: #f97316;
+}
+
+.dot-sunk {
+  background-color: #b91c1c;
+}
+
+.dot-miss {
+  background-color: #cbd5e1;
+}
+
+@media (max-width: 780px) {
+  .boards-wrap {
+    grid-template-columns: 1fr;
+  }
+}
